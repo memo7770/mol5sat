@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخصاتك 📚</title>
+    
+    <style>
+        /* (الكود هنا هو نفس كود style.css السابق بالكامل لضمان التوافقية والتصميم الفخم) */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #007bff;
+            --secondary-color: #28a745;
+            --background-color-1: #ff00cc;
+            --background-color-2: #3333ff;
+            --background-color-3: #00ffaa;
+            --border-color: #6a0dad;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #1a1a2e;
+            direction: rtl;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--background-color-1), var(--background-color-2), var(--background-color-3));
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .site-title {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 5px var(--shadow-color);
+        }
+
+        .form-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 5px solid var(--border-color);
+            width: 450px;
+            max-width: 90%;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .vertical-inputs label {
+            display: block;
+            text-align: right;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .vertical-inputs select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+        }
+        .vertical-inputs select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .horizontal-inputs {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-top: 25px;
+        }
+
+        .radio-label {
+            display: block;
+        }
+
+        .custom-radio-button {
+            flex-grow: 1;
+            text-align: center;
+            padding: 12px 15px;
+            border: 2px solid var(--primary-color);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+            font-weight: bold;
+            user-select: none;
+            white-space: nowrap;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"][value="كامل"]:checked + .custom-radio-button {
+            background-color: var(--secondary-color);
+            color: white;
+            border-color: var(--secondary-color);
+        }
+
+        input[type="radio"][value="جزء معين"]:checked + .custom-radio-button {
+            background-color: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .partial-summary-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        #unit-select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+            opacity: 1;
+            transition: opacity 0.3s;
+        }
+
+        #unit-select:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            margin-top: 30px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .form-box {
+                padding: 25px;
+            }
+            .site-title {
+                font-size: 2rem;
+            }
+            .horizontal-inputs {
+                flex-direction: column;
+                gap: 15px;
+            }
+            .partial-summary-container {
+                width: 100%;
+            }
+            .custom-radio-button {
+                width: 100%;
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <h1 class="site-title">ملخصاتك 📚</h1>
+        <div class="form-box">
+            <form id="summary-form"> 
+
+                <div class="input-group vertical-inputs">
+                    <label for="grade">العام الدراسي:</label>
+                    <select id="grade" name="grade" required>
+                        <option value="" disabled selected>اختر العام الدراسي</option>
+                        <option value="الصف الأول الإعدادي">الصف الأول الإعدادي</option>
+                        <option value="الصف الثاني الإعدادي">الصف الثاني الإعدادي</option>
+                        <option value="الصف الثالث الإعدادي">الصف الثالث الإعدادي</option>
+                        <option value="الصف الأول الثانوي">الصف الأول الثانوي</option>
+                        <option value="الصف الثاني الثانوي">الصف الثاني الثانوي</option>
+                        <option value="الصف الثالث الثانوي">الصف الثالث الثانوي</option>
+                    </select>
+
+                    <label for="subject">المادة الدراسية:</label>
+                    <select id="subject" name="subject" required>
+                        <option value="" disabled selected>اختر المادة الدراسية</option>
+                        <option value="اللغة العربية">اللغة العربية</option>
+                        <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+                        <option value="اللغة الأجنبية الثانية">اللغة الأجنبية الثانية</option>
+                        <option value="الرياضيات">الرياضيات</option>
+                        <option value="الكيمياء">الكيمياء</option>
+                        <option value="الأحياء">الأحياء</option>
+                        <option value="الفيزياء">الفيزياء</option>
+                        <option value="دراسات اجتماعية">دراسات اجتماعية</option>
+                        <option value="علوم متكاملة">علوم متكاملة</option>
+                    </select>
+                </div>
+                
+                <div class="input-group horizontal-inputs">
+                    <label class="radio-label">
+                        <input type="radio" name="summary_type" value="ملخص منهج كامل" required>
+                        <span class="custom-radio-button full-summary">ملخص منهج كامل</span>
+                    </label>
+
+                    <div class="partial-summary-container">
+                        <label class="radio-label">
+                            <input type="radio" name="summary_type" value="ملخص جزء معين" id="partial-summary-radio" required>
+                            <span class="custom-radio-button partial-summary-btn">ملخص جزء معين</span>
+                        </label>
+                        
+                        <select id="unit-select" name="unit">
+                            <option value="" disabled selected>اختر الوحدة</option>
+                            <option value="الوحدة الأولى">الوحدة الأولى</option>
+                            <option value="الوحدة الثانية">الوحدة الثانية</option>
+                            <option value="الوحدة الثالثة">الوحدة الثالثة</option>
+                            <option value="الوحدة الرابعة">الوحدة الرابعة</option>
+                            <option value="الوحدة الخامسة">الوحدة الخامسة</option>
+                            <option value="الوحدة السادسة">الوحدة السادسة</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-button">إرسال</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        const form = document.getElementById('summary-form');
+        const partialRadio = document.getElementById('partial-summary-radio');
+        const unitSelect = document.getElementById('unit-select');
+
+        // دالة تفعيل/تعطيل قائمة الوحدات
+        document.querySelectorAll('input[name="summary_type"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                if (this.value === 'ملخص جزء معين') {
+                    unitSelect.disabled = false;
+                    unitSelect.required = true;
+                    unitSelect.focus();
+                } else {
+                    unitSelect.disabled = true;
+                    unitSelect.required = false;
+                    unitSelect.value = ""; // تفريغ القيمة
+                }
+            });
+        });
+
+        // دالة حفظ البيانات والانتقال للصفحة الثانية
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            // جمع البيانات المطلوبة
+            const grade = document.getElementById('grade').value;
+            const subject = document.getElementById('subject').value;
+            const summaryType = document.querySelector('input[name="summary_type"]:checked').value;
+            let unit = '';
+            
+            // إضافة الوحدة فقط إذا تم اختيارها
+            if (summaryType === 'ملخص جزء معين' && !unitSelect.disabled) {
+                unit = unitSelect.value;
+                if (!unit) {
+                    alert('يرجى اختيار الوحدة.');
+                    return;
+                }
+            }
+            
+            // حفظ البيانات في تخزين الجلسة (sessionStorage)
+            sessionStorage.setItem('form_data', JSON.stringify({
+                grade: grade,
+                subject: subject,
+                summaryType: summaryType + (unit ? ' - ' + unit : '')
+            }));
+
+            // الانتقال إلى الصفحة الثانية
+            window.location.href = 'web2-merged.html';
+        });
+    </script>
+</body>
+</html>

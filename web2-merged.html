@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ملخصاتك 📚</title>
+    
+    <style>
+        /* (الكود هنا هو نفس كود style2.css السابق بالكامل لضمان التوافقية والتصميم الفخم) */
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap');
+
+        :root {
+            --primary-color: #007bff;
+            --alert-color: #ffc107;
+            --background-color-1: #ff00cc;
+            --background-color-2: #3333ff;
+            --background-color-3: #00ffaa;
+            --border-color: #6a0dad;
+            --shadow-color: rgba(0, 0, 0, 0.4);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow: hidden;
+            background: #1a1a2e;
+            direction: rtl;
+        }
+
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(135deg, var(--background-color-1), var(--background-color-2), var(--background-color-3));
+            background-size: 400% 400%;
+            animation: gradient-animation 15s ease infinite;
+        }
+
+        @keyframes gradient-animation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .site-title {
+            color: #ffffff;
+            margin-bottom: 20px;
+            font-size: 2.5rem;
+            text-shadow: 2px 2px 5px var(--shadow-color);
+        }
+
+        .form-box {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px var(--shadow-color);
+            border: 5px solid var(--border-color);
+            width: 450px;
+            max-width: 90%;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+
+        .input-group label {
+            display: block;
+            text-align: right;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        .input-group input[type="tel"],
+        .input-group input[type="text"],
+        .input-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ccc;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            font-size: 1rem;
+            margin-bottom: 10px;
+        }
+
+        .input-group select {
+            appearance: none;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24"><path fill="%23333" d="M7 10l5 5 5-5z"/></svg>');
+            background-repeat: no-repeat;
+            background-position: left 10px center;
+        }
+
+        .input-group input:focus,
+        .input-group select:focus {
+            border-color: var(--primary-color);
+            outline: none;
+        }
+
+        .alert-message {
+            background-color: var(--alert-color);
+            color: #333;
+            padding: 15px;
+            border-radius: 10px;
+            font-weight: bold;
+            text-align: center;
+            margin: 25px 0;
+            border: 2px solid #e0a800;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+            margin-top: 20px;
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        .submit-button:hover {
+            background-color: #0056b3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 123, 255, 0.6);
+        }
+
+        .submit-button:active {
+            transform: translateY(0);
+            box-shadow: 0 5px 15px rgba(0, 123, 255, 0.4);
+        }
+
+        @media (max-width: 600px) {
+            .form-box {
+                padding: 25px;
+            }
+            .site-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background"></div>
+    <div class="container">
+        <h1 class="site-title">ملخصاتك 📚</h1>
+        <div class="form-box">
+            <form action="https://formspree.io/f/xldozvwj" method="POST"> 
+                
+                <input type="hidden" name="العام_الدراسي" id="hidden-grade">
+                <input type="hidden" name="المادة_الدراسية" id="hidden-subject">
+                <input type="hidden" name="نوع_الملخص_المطلوب" id="hidden-summary-type">
+
+                <div class="input-group">
+                    <label for="phone">رقم هاتف (واتس/تليجرام):</label>
+                    <input type="tel" id="phone" name="رقم_الهاتف" placeholder="أدخل رقمك للتواصل" required>
+                </div>
+
+                <div class="input-group">
+                    <label for="file_type">صيغة الملف:</label>
+                    <select id="file_type" name="صيغة_الملف" required>
+                        <option value="" disabled selected>اختر نوع الملخص</option>
+                        <option value="صور">صور</option>
+                        <option value="PDF">PDF</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="full_name">الاسم (ثنائي أو ثلاثي):</label>
+                    <input type="text" id="full_name" name="الاسم" placeholder="أدخل اسمك" required>
+                </div>
+                
+                <p class="alert-message">
+                    تنبيــه: يجب أن يحتوي الرقم على واتس اب أو تلجرام!
+                </p>
+
+                <button type="submit" class="submit-button">إرسال البيانات</button>
+            </form>
+        </div>
+    </div>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const storedData = sessionStorage.getItem('form_data');
+            
+            if (storedData) {
+                try {
+                    const data = JSON.parse(storedData);
+                    
+                    // إدراج البيانات في الحقول المخفية
+                    document.getElementById('hidden-grade').value = data.grade || 'غير محدد';
+                    document.getElementById('hidden-subject').value = data.subject || 'غير محدد';
+                    document.getElementById('hidden-summary-type').value = data.summaryType || 'غير محدد';
+                    
+                    // مسح البيانات بعد الاستخدام
+                    sessionStorage.removeItem('form_data');
+                } catch (e) {
+                    console.error("Failed to parse stored data:", e);
+                    // في حالة فشل التحميل، يتم تعيين قيم افتراضية للحقول
+                }
+            } else {
+                // إذا لم يتم العثور على بيانات، توجيه المستخدم للبداية
+                alert('عذراً، يجب عليك اختيار المادة الدراسية أولاً.');
+                window.location.href = 'index-merged.html';
+            }
+        });
+    </script>
+</body>
+</html>
